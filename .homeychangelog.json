@@ -119,5 +119,9 @@
   "1.23.0": {
     "en": "Quatt Chill support: add every Chill that OpenQuatt has paired as its own device, with mode, target temperature, room temperature, humidity, fan speed and status, flow cards for heating, cooling and the water tank, and a new Chill widget to steer it from the dashboard. Needs OpenQuatt firmware with Chill support. Adding a controller now lists OpenQuatt controllers only, no Chill controllers or other ESPHome devices.",
     "nl": "Ondersteuning voor de Quatt Chill: voeg elke Chill die OpenQuatt gekoppeld heeft toe als eigen apparaat, met modus, doeltemperatuur, ruimtetemperatuur, luchtvochtigheid, ventilatorstand en status, flowkaarten voor verwarmen, koelen en de waterbak, en een nieuwe Chill-widget om hem vanaf het dashboard te bedienen. Vereist OpenQuatt-firmware met Chill-ondersteuning. Bij het toevoegen van een controller staan nu alleen OpenQuatt-controllers in de lijst, geen Chill-controllers of andere ESPHome-apparaten."
+  },
+  "1.23.1": {
+    "en": "Switching a Chill on now picks cooling or heating, the same mode OpenQuatt's own on/off and the button on the Chill controller choose, so it no longer comes on in automatic and then stands still. Needs OpenQuatt firmware that publishes the Chill's last mode; with older firmware a Chill comes back in its last mode, as before.",
+    "nl": "Een Chill aanzetten kiest nu koelen of verwarmen, dezelfde modus die Aan/Uit in OpenQuatt en de knop op de Chill-controller kiezen, dus hij gaat niet meer op automatisch aan om daarna stil te staan. Vereist OpenQuatt-firmware die de laatste modus van de Chill publiceert; met oudere firmware gaat een Chill terug naar zijn laatste modus, zoals voorheen."
   }
 }

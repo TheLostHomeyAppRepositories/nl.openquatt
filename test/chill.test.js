@@ -208,10 +208,25 @@ test('commands go to the slot entities through the controller client', async () 
   await assert.rejects(device.setFan('turbo'), /chill.invalid_value/);
   await assert.rejects(device.setTarget('warm'), /chill.invalid_value/);
 
-  // A unit that never chose a mode comes on in automatic.
+  // A unit that never chose a mode comes on in automatic with an OpenQuatt that publishes no mode for "aan".
   const fresh = await makeChill({ controllers: [fakeController({ entities: slotEntities(1, { mode: 'uit' }) })] });
   await fresh.setPower(true);
   assert.deepEqual(fresh._controller.sent, [['select', 'Chill 1 handmatige modus', 'auto']]);
+});
+
+test('on sends the mode OpenQuatt publishes for "aan", like the button and the web app', async () => {
+  const controller = fakeController({ entities: slotEntities(1, { mode: 'uit', onMode: 'koelen' }) });
+  const device = await makeChill({ controllers: [controller], store: { lastMode: 'heat' } });
+  await device.setPower(true); // OpenQuatt offers cooling: Homey's own last mode does not count
+  controller.frame(slotEntityId(1, 'onMode'), entity('verwarmen'));
+  await device.setPower(true);
+  controller.frame(slotEntityId(1, 'onMode'), entity('uit')); // never sent for "aan": the last mode instead
+  await device.setPower(true);
+  assert.deepEqual(controller.sent, [
+    ['select', 'Chill 1 handmatige modus', 'koelen'],
+    ['select', 'Chill 1 handmatige modus', 'verwarmen'],
+    ['select', 'Chill 1 handmatige modus', 'verwarmen'],
+  ]);
 });
 
 test('updates from the controller move the capabilities and fire the triggers', async () => {

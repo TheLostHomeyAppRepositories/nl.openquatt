@@ -98,9 +98,18 @@ class ChillDevice extends Homey.Device {
     await this._send('select', 'mode', option);
   }
 
-  /** Off is the manual mode "off"; on brings back the last mode (automatic at first). */
+  /**
+   * Off is the manual mode "off". On sends the mode OpenQuatt publishes for "aan" ("Chill N laatste
+   * modus"), like the button on the controller and the web app's Aan/Uit: cooling or heating, never
+   * automatic. An OpenQuatt without it gets the last mode back (automatic at first).
+   */
   async setPower(on) {
-    await this.setMode(on ? this.getStoreValue(LAST_MODE_KEY) || 'auto' : 'off');
+    if (!on) {
+      await this.setMode('off');
+      return;
+    }
+    const offered = OPTION_TO_MODE[this._values.onMode];
+    await this.setMode(offered && offered !== 'off' ? offered : this.getStoreValue(LAST_MODE_KEY) || 'auto');
   }
 
   async setTarget(value) {
