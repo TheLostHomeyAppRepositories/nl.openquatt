@@ -65,7 +65,7 @@ Set a login on the controller? Fill in the same username and password under *Con
 
 Has OpenQuatt paired one or more Quatt Chill room units through its Chill support? Add each of them as its own device: *Add device → OpenQuatt → Quatt Chill (via OpenQuatt)* lists every Chill paired on your OpenQuatt controllers. Add the controller first; the Chills ride on its connection, so they add no load on the ESP.
 
-> Chill support in OpenQuatt is still in development and not yet in an OpenQuatt release.
+> Needs OpenQuatt v0.63.0 or newer, and a Chill whose controller runs [OpenChill](https://github.com/OpenQuatt/OpenChill).
 
 | Capability | Source |
 |---|---|
